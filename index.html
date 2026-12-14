@@ -2,24 +2,195 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>dquest — Discord Quests on autopilot</title>
-<style>
-body{margin:0;background:#111827;color:#e5e7eb;font:16px/1.6 system-ui,sans-serif;padding:24px;max-width:720px;margin:auto;text-align:center}
-h1{font-size:30px;margin:28px 0 6px}
-.sub{color:#9ca3af}
-ul{text-align:left;max-width:440px;margin:26px auto}
-code{background:#1f2937;padding:1px 6px;border-radius:5px}
-a{color:#93c5fd}
-</style></head>
+<meta name="description" content="dquest completes your Discord Quests automatically. 3-day free trial. Pay in crypto or gift cards — no card, no bank, no documents.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<h1>dquest</h1>
-<p class="sub">Discord Quests on autopilot — orbs while you are away.</p>
-<ul>
-<li>Automatic quest enrollment and completion</li>
-<li>Payment in crypto or gift cards — no card, no documents</li>
-<li>3-day free trial, once per Discord account</li>
-<li>Rewards are claimed manually in Discord (captcha) — we leave
-everything ready to claim</li>
-</ul>
-<p>Use at your own risk: unofficial automation. See
-<a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a>.</p>
-</body></html>
+
+<header class="site"><div class="wrap nav">
+  <a class="brand" href="index.html"><img src="icon.png" alt="">dquest</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#plans">Plans</a>
+    <a href="#faq">FAQ</a>
+    <a href="terms.html">Terms</a>
+    <a class="btn sm" href="https://discord.gg/MV9GVuJw">Join the server</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <img src="banner.png" alt="dquest — Discord Quests on autopilot">
+    <h1>Your Discord Quests, done while you're away</h1>
+    <p>dquest enrolls your accounts in Discord Quests and completes them
+       automatically — up to 3 at a time, paced to look human. Rewards stay
+       <b>ready to claim</b>: you open Discord, tap Claim, done.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://discord.gg/MV9GVuJw">Start free — 3 days</a>
+      <a class="btn ghost" href="#plans">See plans</a>
+    </div>
+    <p class="cta-note">Join the Discord server and hit <b>🚀 Start Quest</b>.
+       No card, no bank, no documents — ever.</p>
+  </div>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="step-no">1</span>
+        <h3>Link your account</h3>
+        <p>Join the server and press <b>🚀 Start Quest</b> in
+           <b>#welcome</b>. A private dialog asks for your Discord token —
+           it is encrypted the moment you send it and never shown again.</p>
+      </div>
+      <div class="card">
+        <span class="step-no">2</span>
+        <h3>We farm, you don't watch</h3>
+        <p>dquest runs on our side 24/7. Max 3 quests per account at once.
+           Your PC can stay off, your Discord can stay closed.</p>
+      </div>
+      <div class="card">
+        <span class="step-no">3</span>
+        <h3>Claim your orbs</h3>
+        <p>Finished quests sit at <b>ready to claim</b>. Claiming needs a
+           captcha only you can pass, so that last tap stays yours — it
+           takes ten seconds, whenever you feel like it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <h2>Plans</h2>
+    <p class="lead">Pay in USDT (BEP20) or with a gift card. No card, no
+       bank, no documents.</p>
+    <div class="cards">
+      <div class="card plan">
+        <span class="tag">Try it</span>
+        <h3>Free trial</h3>
+        <p class="price">$0 <span>/ once</span></p>
+        <ul>
+          <li><b>3 days</b>, once per Discord account</li>
+          <li>1 account</li>
+          <li>Every feature, no payment</li>
+        </ul>
+      </div>
+      <div class="card plan">
+        <span class="tag">Popular</span>
+        <h3>Pro</h3>
+        <p class="price">$6 <span>/ month</span></p>
+        <ul>
+          <li><b>3 accounts</b></li>
+          <li>3 quests farming at a time, per account</li>
+          <li>Private ticket support</li>
+        </ul>
+      </div>
+      <div class="card plan">
+        <span class="tag dim">Power users</span>
+        <h3>Reseller</h3>
+        <p class="price">$40 <span>/ month</span></p>
+        <ul>
+          <li><b>10 accounts</b></li>
+          <li>Same engine, same pacing</li>
+          <li>For people running several Discords</li>
+        </ul>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:14.5px">Paying: in the server hit
+       <b>💳 Pay</b>, pick a method, and you'll get a payment address plus an
+       order code (<code>DQ-XXXXXX</code>). Track it anytime with
+       <code>/myorder</code>. Access activates on its own once payment
+       confirms.</p>
+    <div class="warn">⚠️ Paying in crypto? Send <b>USDT on BEP20 only</b>.
+       Any other network (ERC20, TRC20…) and the funds are lost — they
+       never reach the wallet.</div>
+  </section>
+
+  <section id="safe">
+    <h2>Your token, handled properly</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>🔐 Encrypted, never displayed</h3>
+        <p>Tokens are stored with AES-256-GCM encryption. The Discord bot
+           never sees your token — it only passes the sealed blob to the
+           farming engine. No endpoint returns a token, not even to you.</p>
+      </div>
+      <div class="card">
+        <h3>🙋 Only your own account</h3>
+        <p>You can only link the Discord account that belongs to the user
+           sending the token. Trying to add someone else's account is
+           rejected automatically.</p>
+      </div>
+      <div class="card">
+        <h3>🚫 We never ask for secrets</h3>
+        <p>No password, no 2FA code, no card details, no documents — staff
+           will never ask for any of it. If a message claims otherwise,
+           it's a scam, not us.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Frequently asked</h2>
+    <details>
+      <summary>Is my token safe?</summary>
+      <p>It is encrypted (AES-256-GCM) the moment you send it, and never
+         shown again — not in the bot, not in logs, not to staff. The bot
+         itself never sees it; only the farming engine decrypts it to log
+         in.</p>
+    </details>
+    <details>
+      <summary>Do I need to leave my PC on?</summary>
+      <p>No. Everything runs on our side, around the clock. Your Discord
+         can be closed.</p>
+    </details>
+    <details>
+      <summary>How do I get the orbs?</summary>
+      <p>Quests are left <b>ready to claim</b>. You open Discord and tap
+         Claim — there's a captcha only you can pass. We don't claim for
+         you.</p>
+    </details>
+    <details>
+      <summary>Discord made me reset my password. Now what?</summary>
+      <p>Link the account again with the <b>same label</b> — the token is
+         swapped and your paid access is kept. Never remove the account
+         first.</p>
+    </details>
+    <details>
+      <summary>Can my account get banned?</summary>
+      <p>This is unofficial automation, so the risk exists. We pace
+         activity (max 3 quests at a time, gaps between actions) to look
+         human, but you use dquest at your own risk. See the
+         <a href="terms.html">Terms</a>.</p>
+    </details>
+    <details>
+      <summary>How many accounts can I run?</summary>
+      <p>Depends on your plan: trial 1, Pro 3, Reseller 10. Each account
+         needs its own token and its own login.</p>
+    </details>
+  </section>
+
+  <div style="text-align:center;padding:34px 0 6px">
+    <p style="color:var(--muted)">Ready when you are.</p>
+    <a class="btn" href="https://discord.gg/MV9GVuJw">Join dquest on Discord</a>
+  </div>
+
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <a class="brand" href="index.html"><img src="icon.png" alt="">dquest</a>
+    <nav>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://discord.gg/MV9GVuJw">Discord server</a>
+    </nav>
+  </div>
+  <p class="legal">dquest is an unofficial service and is not affiliated
+     with, endorsed by, or connected to Discord Inc. Use at your own risk —
+     see the <a href="terms.html">Terms</a>.</p>
+</div></footer>
+
+</body>
+</html>
