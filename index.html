@@ -5,6 +5,7 @@
 <meta name="description" content="dquest completes your Discord Quests automatically. 3-day free trial. Pay in crypto or gift cards — no card, no bank, no documents.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className+=" js"</script>
 </head>
 <body>
 
@@ -21,9 +22,9 @@
 
 <main class="wrap">
 
-  <div class="hero">
+  <div class="hero"><span class="orb o1"></span><span class="orb o2"></span>
     <img src="banner.png" alt="dquest — Discord Quests on autopilot">
-    <h1>Your Discord Quests, done while you're away</h1>
+    <h1><span class="grad">Your Discord Quests, done while you're away</span></h1>
     <p>dquest enrolls your accounts in Discord Quests and completes them
        automatically — up to 3 at a time, paced to look human. Rewards stay
        <b>ready to claim</b>: you open Discord, tap Claim, done.</p>
@@ -33,25 +34,31 @@
     </div>
     <p class="cta-note">Join the Discord server and hit <b>🚀 Start Quest</b>.
        No card, no bank, no documents — ever.</p>
+    <div class="stats">
+      <span class="chip"><b>3</b> quests at a time</span>
+      <span class="chip"><b>3-day</b> free trial</span>
+      <span class="chip"><b>$6/mo</b> Pro · 3 accounts</span>
+      <span class="chip"><b>24/7</b> on our side</span>
+    </div>
   </div>
 
   <section id="how">
-    <h2>How it works</h2>
+    <h2 class="reveal">How it works</h2>
     <div class="cards">
-      <div class="card">
+      <div class="card reveal">
         <span class="step-no">1</span>
         <h3>Link your account</h3>
         <p>Join the server and press <b>🚀 Start Quest</b> in
            <b>#welcome</b>. A private dialog asks for your Discord token —
            it is encrypted the moment you send it and never shown again.</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <span class="step-no">2</span>
         <h3>We farm, you don't watch</h3>
         <p>dquest runs on our side 24/7. Max 3 quests per account at once.
            Your PC can stay off, your Discord can stay closed.</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <span class="step-no">3</span>
         <h3>Claim your orbs</h3>
         <p>Finished quests sit at <b>ready to claim</b>. Claiming needs a
@@ -62,11 +69,11 @@
   </section>
 
   <section id="plans">
-    <h2>Plans</h2>
+    <h2 class="reveal">Plans</h2>
     <p class="lead">Pay in USDT (BEP20) or with a gift card. No card, no
        bank, no documents.</p>
     <div class="cards">
-      <div class="card plan">
+      <div class="card plan reveal">
         <span class="tag">Try it</span>
         <h3>Free trial</h3>
         <p class="price">$0 <span>/ once</span></p>
@@ -76,7 +83,7 @@
           <li>Every feature, no payment</li>
         </ul>
       </div>
-      <div class="card plan">
+      <div class="card plan featured reveal">
         <span class="tag">Popular</span>
         <h3>Pro</h3>
         <p class="price">$6 <span>/ month</span></p>
@@ -86,7 +93,7 @@
           <li>Private ticket support</li>
         </ul>
       </div>
-      <div class="card plan">
+      <div class="card plan reveal">
         <span class="tag dim">Power users</span>
         <h3>Reseller</h3>
         <p class="price">$40 <span>/ month</span></p>
@@ -102,27 +109,27 @@
        order code (<code>DQ-XXXXXX</code>). Track it anytime with
        <code>/myorder</code>. Access activates on its own once payment
        confirms.</p>
-    <div class="warn">⚠️ Paying in crypto? Send <b>USDT on BEP20 only</b>.
+    <div class="warn reveal">⚠️ Paying in crypto? Send <b>USDT on BEP20 only</b>.
        Any other network (ERC20, TRC20…) and the funds are lost — they
        never reach the wallet.</div>
   </section>
 
   <section id="safe">
-    <h2>Your token, handled properly</h2>
+    <h2 class="reveal">Your token, handled properly</h2>
     <div class="cards">
-      <div class="card">
+      <div class="card reveal">
         <h3>🔐 Encrypted, never displayed</h3>
         <p>Tokens are stored with AES-256-GCM encryption. The Discord bot
            never sees your token — it only passes the sealed blob to the
            farming engine. No endpoint returns a token, not even to you.</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <h3>🙋 Only your own account</h3>
         <p>You can only link the Discord account that belongs to the user
            sending the token. Trying to add someone else's account is
            rejected automatically.</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <h3>🚫 We never ask for secrets</h3>
         <p>No password, no 2FA code, no card details, no documents — staff
            will never ask for any of it. If a message claims otherwise,
@@ -132,7 +139,7 @@
   </section>
 
   <section id="faq">
-    <h2>Frequently asked</h2>
+    <h2 class="reveal">Frequently asked</h2>
     <details>
       <summary>Is my token safe?</summary>
       <p>It is encrypted (AES-256-GCM) the moment you send it, and never
@@ -192,5 +199,12 @@
      see the <a href="terms.html">Terms</a>.</p>
 </div></footer>
 
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}})},
+  {threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el,i){
+  el.style.setProperty("--d",((i%3)*0.08)+"s");io.observe(el);});
+</script>
 </body>
 </html>
