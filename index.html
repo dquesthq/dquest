@@ -2,7 +2,11 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>dquest — Discord Quests on autopilot</title>
-<meta name="description" content="dquest completes your Discord Quests automatically. 3-day free trial. Pay in crypto or gift cards — no card, no bank, no documents.">
+<meta name="description" content="dquest enrolls and completes your Discord Quests automatically — 3 at a time, 24/7, on our side. 3-day free trial. USDT (BEP20) or gift cards. No card, no bank, no documents.">
+<meta property="og:title" content="dquest — Discord Quests on autopilot">
+<meta property="og:description" content="3 quests at a time, 24/7, on our side. Rewards left ready to claim. 3-day free trial.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="banner.png">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.className+=" js"</script>
@@ -12,174 +16,401 @@
 <header class="site"><div class="wrap nav">
   <a class="brand" href="index.html"><img src="icon.png" alt="">dquest</a>
   <nav>
+    <span class="live"><i></i>engine online</span>
     <a href="#how">How it works</a>
     <a href="#plans">Plans</a>
     <a href="#faq">FAQ</a>
-    <a href="terms.html">Terms</a>
     <a class="btn sm" href="https://discord.gg/MV9GVuJw">Join the server</a>
   </nav>
 </div></header>
 
 <main class="wrap">
 
-  <div class="hero"><span class="orb o1"></span><span class="orb o2"></span>
-    <img src="banner.png" alt="dquest — Discord Quests on autopilot">
-    <h1><span class="grad">Your Discord Quests, done while you're away</span></h1>
-    <p>dquest enrolls your accounts in Discord Quests and completes them
-       automatically — up to 3 at a time, paced to look human. Rewards stay
-       <b>ready to claim</b>: you open Discord, tap Claim, done.</p>
-    <div class="cta-row">
-      <a class="btn" href="https://discord.gg/MV9GVuJw">Start free — 3 days</a>
-      <a class="btn ghost" href="#plans">See plans</a>
+  <!-- ── hero ─────────────────────────────────────────────────────────── -->
+  <section class="hero" style="padding-bottom:20px">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">🎮 Discord Quests · automated</span>
+        <h1>Your quests finish <em>while you're asleep</em></h1>
+        <p class="sub">dquest enrolls your accounts in Discord Quests and runs them
+           to completion — three at a time, paced like a human. You just open
+           Discord later and tap <b>Claim</b>.</p>
+        <div class="hero-cta">
+          <a class="btn" href="https://discord.gg/MV9GVuJw">Start free — 3 days</a>
+          <a class="btn ghost" href="#plans">See plans &amp; pricing</a>
+        </div>
+        <p class="hero-note">No card · no bank · no documents. Ever.</p>
+      </div>
+
+      <!-- live-looking panel mock -->
+      <div class="window" aria-hidden="true">
+        <div class="win-bar"><i></i><i></i><i></i><span class="win-title">dquest · panel</span></div>
+        <div class="win-tabs">
+          <button class="win-tab on" data-pane="p-quests">Quests</button>
+          <button class="win-tab" data-pane="p-orbs">Orbs</button>
+          <button class="win-tab" data-pane="p-access">Access</button>
+        </div>
+        <div class="win-body">
+
+          <div class="win-pane on" id="p-quests">
+            <div class="q-row">
+              <span class="q-name">ANIIMO Season 2</span>
+              <span class="q-pill pill-run">running</span>
+              <span class="q-meta">desktop · 900s · seat 1</span>
+              <span class="bar"><span style="--w:0%" data-fill="78"></span></span>
+            </div>
+            <div class="q-row">
+              <span class="q-name">Honkai: Star Rail</span>
+              <span class="q-pill pill-ok">claim</span>
+              <span class="q-meta">desktop · 900s · done</span>
+              <span class="bar ok"><span style="--w:0%" data-fill="100"></span></span>
+            </div>
+            <div class="q-row">
+              <span class="q-name">Asphalt Legends</span>
+              <span class="q-pill pill-run">running</span>
+              <span class="q-meta">desktop · 900s · seat 2</span>
+              <span class="bar"><span style="--w:0%" data-fill="46"></span></span>
+            </div>
+            <div class="q-row">
+              <span class="q-name">Royal Kingdom</span>
+              <span class="q-pill pill-wait">queued</span>
+              <span class="q-meta">starts when a seat frees</span>
+              <span class="bar"><span style="--w:0%" data-fill="4"></span></span>
+            </div>
+          </div>
+
+          <div class="win-pane" id="p-orbs">
+            <div class="orb-big" data-count="8420">0 <small>orbs banked</small></div>
+            <div class="mini-stats">
+              <div class="mini"><b data-count="27">0</b><span>quests done</span></div>
+              <div class="mini"><b data-count="2">0</b><span>accounts</span></div>
+              <div class="mini"><b data-count="3">0</b><span>seats active</span></div>
+              <div class="mini"><b data-count="18">0</b><span>days running</span></div>
+            </div>
+          </div>
+
+          <div class="win-pane" id="p-access">
+            <div class="orb-big" style="font-size:22px">Pro · active</div>
+            <div class="mini-stats">
+              <div class="mini"><b>28.4</b><span>days left</span></div>
+              <div class="mini"><b>3</b><span>account slots</span></div>
+              <div class="mini"><b>USDT</b><span>paid via BEP20</span></div>
+              <div class="mini"><b>AES</b><span>token encrypted</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </div>
-    <p class="cta-note">Join the Discord server and hit <b>🚀 Start Quest</b>.
-       No card, no bank, no documents — ever.</p>
-    <div class="stats">
-      <span class="chip"><b>3</b> quests at a time</span>
-      <span class="chip"><b>3-day</b> free trial</span>
-      <span class="chip"><b>$6/mo</b> Pro · 3 accounts</span>
-      <span class="chip"><b>24/7</b> on our side</span>
+  </section>
+
+  <!-- ── ticker ───────────────────────────────────────────────────────── -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>🎯 <b>900s</b> play-on-desktop</span>
+      <span>🎮 <b>3</b> quests at a time</span>
+      <span>💎 rewards left <b>ready to claim</b></span>
+      <span>🔐 tokens <b>AES-256-GCM</b></span>
+      <span>🌍 <b>5</b> languages</span>
+      <span>💳 <b>USDT BEP20</b> · gift cards</span>
+      <span>⏱️ <b>3-day</b> free trial</span>
+      <span>🎯 <b>900s</b> play-on-desktop</span>
+      <span>🎮 <b>3</b> quests at a time</span>
+      <span>💎 rewards left <b>ready to claim</b></span>
+      <span>🔐 tokens <b>AES-256-GCM</b></span>
+      <span>🌍 <b>5</b> languages</span>
+      <span>💳 <b>USDT BEP20</b> · gift cards</span>
+      <span>⏱️ <b>3-day</b> free trial</span>
     </div>
   </div>
 
-  <section id="how">
-    <h2 class="reveal">How it works</h2>
-    <div class="cards">
-      <div class="card reveal">
-        <span class="step-no">1</span>
-        <h3>Link your account</h3>
-        <p>Join the server and press <b>🚀 Start Quest</b> in
-           <b>#welcome</b>. A private dialog asks for your Discord token —
-           it is encrypted the moment you send it and never shown again.</p>
+  <!-- ── why ──────────────────────────────────────────────────────────── -->
+  <section id="why">
+    <div class="sec-head reveal">
+      <span class="kicker">Why dquest</span>
+      <h2>Built to run, not to babysit</h2>
+      <p class="lead">Most quest tools make you babysit a window. dquest is a
+         worker on our side: it queues, paces, retries and hands you the
+         finished thing.</p>
+    </div>
+    <div class="bento">
+      <div class="b-4 reveal">
+        <div class="ico">⚙️</div>
+        <h3>Three seats, always full</h3>
+        <p>Discord lets an account sit in three quests at once. dquest keeps all
+           three busy and enrolls the next one the second a seat frees — no gaps,
+           no idle nights.</p>
+        <div class="statline">
+          <div><b>3</b><span>seats / account</span></div>
+          <div><b>24/7</b><span>runs on our side</span></div>
+          <div><b>~10 min</b><span>to first quest</span></div>
+        </div>
       </div>
-      <div class="card reveal">
-        <span class="step-no">2</span>
-        <h3>We farm, you don't watch</h3>
-        <p>dquest runs on our side 24/7. Max 3 quests per account at once.
-           Your PC can stay off, your Discord can stay closed.</p>
+      <div class="b-2 reveal">
+        <div class="ico">🔐</div>
+        <h3>Token, sealed</h3>
+        <p>Encrypted with AES-256-GCM on arrival. No endpoint returns it — not
+           even to you. Staff never sees it.</p>
       </div>
-      <div class="card reveal">
-        <span class="step-no">3</span>
-        <h3>Claim your orbs</h3>
-        <p>Finished quests sit at <b>ready to claim</b>. Claiming needs a
-           captcha only you can pass, so that last tap stays yours — it
-           takes ten seconds, whenever you feel like it.</p>
+      <div class="b-2 reveal">
+        <div class="ico">💳</div>
+        <h3>Crypto only</h3>
+        <p>USDT on BEP20 or a gift card. No card, no bank, no ID, no invoices
+           with your name on them.</p>
+      </div>
+      <div class="b-2 reveal">
+        <div class="ico">🌍</div>
+        <h3>Support in 5 languages</h3>
+        <p>English, Spanish, Portuguese, French and German — in a private
+           ticket channel only you and staff can see.</p>
+      </div>
+      <div class="b-2 reveal">
+        <div class="ico">🧠</div>
+        <h3>Human pacing</h3>
+        <p>Random gaps between actions, one probe per expired quest, backoff on
+           errors — instead of hammering the API 400 times a minute.</p>
       </div>
     </div>
   </section>
 
-  <section id="plans">
-    <h2 class="reveal">Plans</h2>
-    <p class="lead">Pay in USDT (BEP20) or with a gift card. No card, no
-       bank, no documents.</p>
-    <div class="cards">
-      <div class="card plan reveal">
-        <span class="tag">Try it</span>
-        <h3>Free trial</h3>
-        <p class="price">$0 <span>/ once</span></p>
-        <ul>
-          <li><b>3 days</b>, once per Discord account</li>
-          <li>1 account</li>
-          <li>Every feature, no payment</li>
-        </ul>
+  <!-- ── how ──────────────────────────────────────────────────────────── -->
+  <section id="how">
+    <div class="sec-head reveal">
+      <span class="kicker">How it works</span>
+      <h2>Three steps, then you forget about it</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3>Link once</h3>
+        <p>Join the server and press <b>🚀 Start Quest</b> in #welcome. A private
+           dialog asks for your token — one time, encrypted, never shown again.</p>
+        <span class="mono">~30 seconds</span>
       </div>
-      <div class="card plan featured reveal">
-        <span class="tag">Popular</span>
-        <h3>Pro</h3>
-        <p class="price">$6 <span>/ month</span></p>
+      <div class="step reveal">
+        <h3>It farms</h3>
+        <p>Your account gets enrolled and played. Progress, seats and orb balance
+           show up in <b>🎯 My Quests</b> and by DM when something finishes.</p>
+        <span class="mono">first quest ≤ 10 min</span>
+      </div>
+      <div class="step reveal">
+        <h3>You claim</h3>
+        <p>Rewards stop at <b>ready to claim</b>. Discord asks for a captcha that
+           only you can solve, so that last tap stays yours.</p>
+        <span class="mono">~10 seconds / quest</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── demo ─────────────────────────────────────────────────────────── -->
+  <section id="demo">
+    <div class="sec-head reveal">
+      <span class="kicker">Try the panel</span>
+      <h2>This is what your account looks like</h2>
+      <p class="lead">A real panel, with the same states. Pause it, resume it,
+         watch a seat refill — nothing here is a screenshot.</p>
+    </div>
+    <div class="demo">
+      <div class="window reveal" id="demoWindow">
+        <div class="win-bar"><i></i><i></i><i></i><span class="win-title">demo · main</span></div>
+        <div class="win-body">
+          <div class="q-row">
+            <span class="q-name">ANIIMO Season 2</span>
+            <span class="q-pill pill-run" id="demoPill">running</span>
+            <span class="q-meta" id="demoMeta">desktop · 900s · seat 1</span>
+            <span class="bar"><span id="demoBar" style="--w:0%"></span></span>
+          </div>
+          <div class="q-row">
+            <span class="q-name">Honkai: Star Rail</span>
+            <span class="q-pill pill-ok">claim</span>
+            <span class="q-meta">desktop · 900s · done</span>
+            <span class="bar ok"><span style="--w:100%"></span></span>
+          </div>
+          <div class="mini-stats">
+            <div class="mini"><b id="demoOrbs">8420</b><span>orbs</span></div>
+            <div class="mini"><b>28.4</b><span>days left</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-copy reveal">
+        <p>Every state is visible and honest: what's running, what's queued, what's
+           waiting for your tap. No fake percentages.</p>
+        <ul class="demo-list">
+          <li><b>running</b> — a worker is on it right now</li>
+          <li><b>queued</b> — waiting for one of the three seats</li>
+          <li><b>claim</b> — finished, reward waiting in your Discord</li>
+          <li><b>expired</b> — the quest closed, one probe only</li>
+        </ul>
+        <div class="demo-actions">
+          <button class="tiny" id="demoToggle">⏸ Pause account</button>
+          <button class="tiny" id="demoReset">↻ Reset demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── plans ────────────────────────────────────────────────────────── -->
+  <section id="plans">
+    <div class="sec-head reveal">
+      <span class="kicker">Plans</span>
+      <h2>Priced by accounts, not by features</h2>
+      <p class="lead">Every plan gets the whole engine. The only difference is how
+         many Discords you can point it at.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <span class="ptag">Try it</span>
+        <h3>Trial</h3>
+        <p class="price2">$0 <span>/ once</span></p>
         <ul>
-          <li><b>3 accounts</b></li>
-          <li>3 quests farming at a time, per account</li>
+          <li>3 days, once per Discord account</li>
+          <li>1 account</li>
+          <li>Full engine, no payment</li>
           <li>Private ticket support</li>
         </ul>
+        <a class="btn ghost" href="https://discord.gg/MV9GVuJw">Start free</a>
       </div>
-      <div class="card plan reveal">
-        <span class="tag dim">Power users</span>
-        <h3>Reseller</h3>
-        <p class="price">$40 <span>/ month</span></p>
+      <div class="plan feat reveal">
+        <span class="ptag">Most picked</span>
+        <h3>Pro</h3>
+        <p class="price2">$6 <span>/ month</span></p>
         <ul>
-          <li><b>10 accounts</b></li>
+          <li>3 accounts</li>
+          <li>3 quests farming per account</li>
+          <li>DM when a reward is ready</li>
+          <li>Priority in the ticket queue</li>
+        </ul>
+        <a class="btn" href="https://discord.gg/MV9GVuJw">Get Pro</a>
+      </div>
+      <div class="plan reveal">
+        <span class="ptag">Power users</span>
+        <h3>Reseller</h3>
+        <p class="price2">$40 <span>/ month</span></p>
+        <ul>
+          <li>10 accounts</li>
           <li>Same engine, same pacing</li>
           <li>For people running several Discords</li>
+          <li>Direct line to staff</li>
         </ul>
+        <a class="btn ghost" href="https://discord.gg/MV9GVuJw">Get Reseller</a>
       </div>
     </div>
-    <p style="color:var(--muted);font-size:14.5px">Paying: in the server hit
-       <b>💳 Pay</b>, pick a method, and you'll get a payment address plus an
-       order code (<code>DQ-XXXXXX</code>). Track it anytime with
-       <code>/myorder</code>. Access activates on its own once payment
-       confirms.</p>
-    <div class="warn reveal">⚠️ Paying in crypto? Send <b>USDT on BEP20 only</b>.
-       Any other network (ERC20, TRC20…) and the funds are lost — they
-       never reach the wallet.</div>
+
+    <div class="calc reveal">
+      <div>
+        <label>How many accounts?</label>
+        <div class="chips" id="calcChips">
+          <button class="chipbtn on" data-n="1">1</button>
+          <button class="chipbtn" data-n="3">3</button>
+          <button class="chipbtn" data-n="10">10</button>
+        </div>
+      </div>
+      <div class="calc-out">
+        <b id="calcPlan">Trial · $0</b>
+        <small id="calcNote">3 days free, then Pro $6/mo</small>
+      </div>
+    </div>
+
+    <div class="warn reveal">
+      <span>⚠️</span>
+      <div>Paying in crypto? Send <b>USDT on BEP20 only</b>. ERC20, TRC20 or any
+        other network and the funds never arrive — there is no one to refund them.</div>
+    </div>
   </section>
 
+  <!-- ── compare ──────────────────────────────────────────────────────── -->
+  <section id="compare">
+    <div class="sec-head reveal">
+      <span class="kicker">Comparison</span>
+      <h2>What you get, in one table</h2>
+    </div>
+    <div class="tablewrap reveal">
+      <table>
+        <thead><tr><th>Feature</th><th>Trial</th><th>Pro $6</th><th>Reseller $40</th></tr></thead>
+        <tbody>
+          <tr><th>Accounts</th><td>1</td><td>3</td><td>10</td></tr>
+          <tr><th>Duration</th><td>3 days</td><td>30 days</td><td>30 days</td></tr>
+          <tr><th>Seats per account</th><td>3</td><td>3</td><td>3</td></tr>
+          <tr><th>Auto-enroll + auto-run</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th>DM when reward ready</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th>Encrypted tokens</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th>Pause / resume anytime</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th>Private ticket support</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th>Priority queue</th><td class="n">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th>Direct staff line</th><td class="n">—</td><td class="n">—</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── security ─────────────────────────────────────────────────────── -->
   <section id="safe">
-    <h2 class="reveal">Your token, handled properly</h2>
-    <div class="cards">
-      <div class="card reveal">
-        <h3>🔐 Encrypted, never displayed</h3>
-        <p>Tokens are stored with AES-256-GCM encryption. The Discord bot
-           never sees your token — it only passes the sealed blob to the
-           farming engine. No endpoint returns a token, not even to you.</p>
+    <div class="sec-head reveal">
+      <span class="kicker">Security</span>
+      <h2>What we hold, and what we never ask for</h2>
+    </div>
+    <div class="strip">
+      <div class="bento-card reveal">
+        <div class="ico">🔐</div>
+        <h3>Encrypted at rest</h3>
+        <p>Tokens are sealed with AES-256-GCM. The Discord bot only passes the
+           sealed blob to the worker; it never decrypts or displays it.</p>
       </div>
-      <div class="card reveal">
-        <h3>🙋 Only your own account</h3>
-        <p>You can only link the Discord account that belongs to the user
-           sending the token. Trying to add someone else's account is
-           rejected automatically.</p>
+      <div class="bento-card reveal">
+        <div class="ico">🙋</div>
+        <h3>Only your own account</h3>
+        <p>The token's real owner is verified live against Discord. Someone
+           else's token is rejected and logged — no stacking other people's
+           accounts.</p>
       </div>
-      <div class="card reveal">
-        <h3>🚫 We never ask for secrets</h3>
-        <p>No password, no 2FA code, no card details, no documents — staff
-           will never ask for any of it. If a message claims otherwise,
-           it's a scam, not us.</p>
+      <div class="bento-card reveal">
+        <div class="ico">🚫</div>
+        <h3>Never these</h3>
+        <p>Password, 2FA codes, card details, documents. Staff will never ask.
+           Any message that does is a scam, not us.</p>
       </div>
     </div>
   </section>
 
-  <section id="faq">
-    <h2 class="reveal">Frequently asked</h2>
-    <details>
-      <summary>Is my token safe?</summary>
-      <p>It is encrypted (AES-256-GCM) the moment you send it, and never
-         shown again — not in the bot, not in logs, not to staff. The bot
-         itself never sees it; only the farming engine decrypts it to log
-         in.</p>
-    </details>
-    <details>
-      <summary>Do I need to leave my PC on?</summary>
-      <p>No. Everything runs on our side, around the clock. Your Discord
-         can be closed.</p>
-    </details>
-    <details>
-      <summary>How do I get the orbs?</summary>
-      <p>Quests are left <b>ready to claim</b>. You open Discord and tap
-         Claim — there's a captcha only you can pass. We don't claim for
-         you.</p>
-    </details>
-    <details>
-      <summary>Discord made me reset my password. Now what?</summary>
-      <p>Link the account again with the <b>same label</b> — the token is
-         swapped and your paid access is kept. Never remove the account
-         first.</p>
-    </details>
-    <details>
-      <summary>Can my account get banned?</summary>
-      <p>This is unofficial automation, so the risk exists. We pace
-         activity (max 3 quests at a time, gaps between actions) to look
-         human, but you use dquest at your own risk. See the
-         <a href="terms.html">Terms</a>.</p>
-    </details>
-    <details>
-      <summary>How many accounts can I run?</summary>
-      <p>Depends on your plan: trial 1, Pro 3, Reseller 10. Each account
-         needs its own token and its own login.</p>
-    </details>
+  <!-- ── faq ──────────────────────────────────────────────────────────── -->
+  <section id="faq" class="faq">
+    <div class="sec-head reveal">
+      <span class="kicker">FAQ</span>
+      <h2>Asked before you ask it</h2>
+    </div>
+    <details class="reveal"><summary>Is my token safe?</summary>
+      <p>It's encrypted the moment you send it (AES-256-GCM) and never shown
+         again — not in the bot, not in logs, not to staff. Only the farming
+         worker can decrypt it, and only to log in as you.</p></details>
+    <details class="reveal"><summary>Do I need to keep my PC on?</summary>
+      <p>No. The engine runs on our side around the clock. Close Discord, close
+         the laptop, go to sleep — the seats stay busy.</p></details>
+    <details class="reveal"><summary>Why do I have to claim myself?</summary>
+      <p>Because Discord asks for a captcha before releasing the reward, and only
+         a human can pass it. We leave everything at <b>ready to claim</b> so the
+         last step takes you ten seconds.</p></details>
+    <details class="reveal"><summary>What happens if a token dies?</summary>
+      <p>Password reset, session revoked, logout everywhere — the account goes
+         <b>dead</b>. Link it again with the <b>same label</b>: the token is
+         swapped and the days you paid for stay.</p></details>
+    <details class="reveal"><summary>Can my account get banned?</summary>
+      <p>Automation is against Discord's Terms, so the risk is real and it's
+         yours. We pace it — three quests, random gaps, one probe on expired
+         quests — to look human. It lowers the odds, it doesn't erase them.
+         <a href="terms.html">Read the terms</a>.</p></details>
+    <details class="reveal"><summary>How do payments work without a card?</summary>
+      <p>Press <b>💳 Pay</b>: you get a USDT (BEP20) address and an order code
+         <code>DQ-XXXXXX</code>. Send from any wallet, track with
+         <code>/myorder</code>. Access turns on by itself when the transfer
+         confirms. Gift cards work too — drop the receipt and open a ticket.</p></details>
+    <details class="reveal"><summary>Do the quests keep running if I unlink?</summary>
+      <p><code>/unlink</code> stops DMs, not farming. Your accounts keep working
+         until access expires; you can re-link whenever.</p></details>
   </section>
 
-  <div style="text-align:center;padding:34px 0 6px">
-    <p style="color:var(--muted)">Ready when you are.</p>
+  <div class="cta-band reveal">
+    <h2>Three days, no payment, no card</h2>
+    <p>Join, press <b>Start Quest</b>, and watch the first quest appear in about
+       ten minutes.</p>
     <a class="btn" href="https://discord.gg/MV9GVuJw">Join dquest on Discord</a>
   </div>
 
@@ -194,17 +425,132 @@
       <a href="https://discord.gg/MV9GVuJw">Discord server</a>
     </nav>
   </div>
-  <p class="legal">dquest is an unofficial service and is not affiliated
-     with, endorsed by, or connected to Discord Inc. Use at your own risk —
-     see the <a href="terms.html">Terms</a>.</p>
+  <p class="legal">dquest is an unofficial service — not affiliated with,
+     endorsed by, or connected to Discord Inc. Automated activity can put your
+     account at risk; you use dquest at your own risk. See
+     <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy</a>.</p>
 </div></footer>
 
 <script>
-var io=new IntersectionObserver(function(es){es.forEach(function(e){
-  if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}})},
-  {threshold:.12});
-document.querySelectorAll(".reveal").forEach(function(el,i){
-  el.style.setProperty("--d",((i%3)*0.08)+"s");io.observe(el);});
+(function(){
+  "use strict";
+
+  /* tabs in the hero window */
+  document.querySelectorAll(".win-tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      var scope = tab.closest(".window");
+      scope.querySelectorAll(".win-tab").forEach(function(t){t.classList.remove("on");});
+      scope.querySelectorAll(".win-pane").forEach(function(p){p.classList.remove("on");});
+      tab.classList.add("on");
+      var pane = scope.querySelector("#" + tab.dataset.pane);
+      if (pane) pane.classList.add("on");
+    });
+  });
+
+  /* progress bars fill in on load */
+  var bars = document.querySelectorAll(".bar>span[data-fill]");
+  setTimeout(function(){
+    bars.forEach(function(b){ b.style.setProperty("--w", b.dataset.fill + "%"); });
+  }, 350);
+
+  /* count-up numbers */
+  function countUp(el){
+    var target = parseInt(el.dataset.count, 10);
+    if (isNaN(target)) return;
+    var start = performance.now(), dur = 1100;
+    function step(now){
+      var p = Math.min((now - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString();
+      if (p < 1) requestAnimationFrame(step);
+      else if (el.querySelector("small")) el.innerHTML =
+        target.toLocaleString() + " " + el.querySelector("small").outerHTML;
+    }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll("[data-count]").forEach(countUp);
+
+  /* demo: pause / resume + reset */
+  var demoBar = document.getElementById("demoBar"),
+      demoPill = document.getElementById("demoPill"),
+      demoMeta = document.getElementById("demoMeta"),
+      demoToggle = document.getElementById("demoToggle"),
+      demoReset = document.getElementById("demoReset"),
+      demoOrbs = document.getElementById("demoOrbs"),
+      timer = null, pct = 0, paused = false;
+
+  function paint(){
+    if (demoBar) demoBar.style.setProperty("--w", pct + "%");
+    if (pct >= 100 && demoPill){
+      demoPill.className = "q-pill pill-ok";
+      demoPill.textContent = "claim";
+      if (demoMeta) demoMeta.textContent = "desktop · 900s · done";
+    }
+  }
+  function tick(){
+    if (paused) return;
+    if (pct < 100){
+      pct = Math.min(100, pct + 1.4);
+      paint();
+      if (pct >= 100 && demoOrbs){
+        demoOrbs.textContent = (parseInt(demoOrbs.textContent.replace(/,/g,""),10) + 500)
+                               .toLocaleString();
+      }
+    }
+  }
+  if (demoBar){
+    timer = setInterval(tick, 260);
+    demoToggle.addEventListener("click", function(){
+      paused = !paused;
+      demoToggle.textContent = paused ? "▶ Resume account" : "⏸ Pause account";
+      demoToggle.classList.toggle("on", paused);
+      if (demoPill){
+        demoPill.className = "q-pill " + (paused ? "pill-wait" : "pill-run");
+        demoPill.textContent = paused ? "paused" : "running";
+      }
+    });
+    demoReset.addEventListener("click", function(){
+      pct = 0; paused = false;
+      demoToggle.textContent = "⏸ Pause account";
+      demoToggle.classList.remove("on");
+      if (demoPill){ demoPill.className = "q-pill pill-run"; demoPill.textContent = "running"; }
+      if (demoMeta) demoMeta.textContent = "desktop · 900s · seat 1";
+      paint();
+    });
+  }
+
+  /* price calculator */
+  var PLANS = {1:["Trial · $0","3 days free, then Pro $6/mo"],
+               3:["Pro · $6/mo","3 accounts · 30 days"],
+               10:["Reseller · $40/mo","10 accounts · 30 days"]};
+  var chips = document.getElementById("calcChips");
+  if (chips){
+    chips.addEventListener("click", function(e){
+      var b = e.target.closest(".chipbtn");
+      if (!b) return;
+      chips.querySelectorAll(".chipbtn").forEach(function(x){x.classList.remove("on");});
+      b.classList.add("on");
+      var p = PLANS[b.dataset.n];
+      document.getElementById("calcPlan").textContent = p[0];
+      document.getElementById("calcNote").textContent = p[1];
+    });
+  }
+
+  /* scroll reveal */
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("visible"); io.unobserve(en.target); }
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+    document.querySelectorAll(".reveal").forEach(function(el,i){
+      el.style.setProperty("--d", ((i % 4) * .06) + "s");
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("visible");});
+  }
+})();
 </script>
 </body>
 </html>
