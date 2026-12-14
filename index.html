@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d11">
 <title>dquest — Discord Quests, finished for you</title>
 <meta name="description" content="We enroll your Discord account in Quests and run them to the end. Three at a time. You just claim the rewards.">
 <meta property="og:title" content="dquest — Discord Quests, finished for you">
@@ -10,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="banner.png">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -161,12 +162,17 @@
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
       <a href="https://discord.gg/MV9GVuJw">Discord</a>
-      <span class="build">build 7</span>
+      <span class="build">build 8</span>
     </nav>
   </div>
   <p class="wrap legal">dquest is not affiliated with Discord Inc. Automating your
      account carries risk. You use it at your own risk.</p>
 </footer>
 
+<script>
+  var h = document.querySelector("header");
+  var tick = function(){ h.classList.toggle("stuck", window.scrollY > 8); };
+  addEventListener("scroll", tick, {passive:true}); tick();
+</script>
 </body>
 </html>
