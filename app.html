@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d11">
+<title>dquest — your console</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root{--bg:#0b0d11;--card:#14171f;--card2:#10131a;--line:#232733;--txt:#e8eaf0;
+        --dim:#9aa3b2;--blur:#5865f2;--blur2:#7a86ff;--ok:#57f287;--bad:#ed4245;
+        --warn:#fee75c;--radius:16px;--shadow:0 10px 30px rgba(0,0,0,.35)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#171c2b 0,var(--bg) 55%);
+       color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 16px 40px}
+  header{display:flex;align-items:center;gap:10px;padding:6px 0 14px}
+  header img{width:32px;height:32px}
+  header .brand{font-weight:700;font-size:20px;letter-spacing:-.02em}
+  header .sp{flex:1}
+  .dim{color:var(--dim)} .small{font-size:13px} .tiny{font-size:12px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+        border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+  h1{font-size:24px;margin:4px 0 6px;letter-spacing:-.02em}
+  h2{font-size:17px;margin:0 0 8px}
+  .pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13px;
+        background:#1e2331;border:1px solid var(--line);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:#1e4d33} .pill.bad{color:var(--bad);border-color:#5b2b32}
+  .pill.warn{color:var(--warn);border-color:#5b4a1e}
+  button{background:var(--blur);color:#fff;border:0;border-radius:11px;padding:10px 15px;
+         font-size:15px;cursor:pointer;transition:transform .08s,background .15s}
+  button:hover{background:var(--blur2)} button:active{transform:scale(.98)}
+  button.sec{background:#1c2130;border:1px solid var(--line)}
+  button.sec:hover{background:#242b3f}
+  button.danger{background:#3a1d22;border:1px solid #5b2b32;color:#ffb9bd}
+  button:disabled{opacity:.45;cursor:default}
+  input,select{width:100%;background:#0c0f16;border:1px solid var(--line);color:var(--txt);
+               border-radius:11px;padding:12px;font-size:15px;margin:6px 0 12px}
+  input:focus,select:focus{outline:2px solid var(--blur);outline-offset:1px}
+  label{font-size:13px;color:var(--dim)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .bar{height:8px;background:#232733;border-radius:99px;overflow:hidden;margin:4px 0 10px}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--blur),var(--ok));
+         transition:width .6s ease}
+  .q{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+  .q:first-of-type{border-top:0}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
+  .err{color:var(--bad)} .oktxt{color:var(--ok)}
+  .hidden{display:none!important}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .stat{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+        border-radius:var(--radius);padding:14px;text-align:center;box-shadow:var(--shadow)}
+  .stat .n{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .stat .l{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+  @media(max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr}.stat .n{font-size:19px}}
+  .badgechip{display:inline-block;background:#1e2331;border:1px solid var(--line);
+             border-radius:999px;padding:4px 11px;margin:2px;font-size:13px}
+  .badgechip.locked{opacity:.4}
+  .step{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+  .step .dot{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#1e2331;
+             border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .skel{height:14px;border-radius:8px;background:linear-gradient(90deg,#1a1f2b,#262e42,#1a1f2b);
+        background-size:200% 100%;animation:sh 1.2s infinite;margin:8px 0}
+  @keyframes sh{to{background-position:-200% 0}}
+  #toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:50;
+          display:flex;flex-direction:column;gap:8px;width:min(92vw,480px)}
+  .toast{background:#1c2333;border:1px solid var(--line);border-left:4px solid var(--blur);
+         border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);font-size:14px;
+         animation:up .25s ease}
+  .toast.ok{border-left-color:var(--ok)} .toast.bad{border-left-color:var(--bad)}
+  @keyframes up{from{opacity:0;transform:translateY(8px)}}
+  .foot{color:var(--dim);font-size:12px;text-align:center;padding:24px 0 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img src="icon.png" alt="">
+  <span class="brand">dquest</span>
+  <span class="sp"></span>
+  <span id="who" class="pill hidden"></span>
+  <button id="logout" class="sec hidden">Log out</button>
+</header>
+
+<!-- ═══ login ═══ -->
+<section id="login" class="card">
+  <h1>Your console</h1>
+  <p class="dim">Everything runs from here now: quests, badges, orbs and payments.
+     The farmer works on our side; this page is where you drive it.</p>
+  <div class="step"><span class="dot">1</span><div><b>Open the Discord server</b><br>
+    <span class="dim small">Press <b>🌐 Web</b> on the main panel.</span></div></div>
+  <div class="step"><span class="dot">2</span><div><b>Paste the 6-letter code</b><br>
+    <span class="dim small">Works once, expires in 10 minutes. Your key never leaves this device.</span></div></div>
+  <label>Sign-in code</label>
+  <input id="code" placeholder="ABC-DEF" autocomplete="off" inputmode="text">
+  <div class="row"><button id="signin">Sign in</button>
+    <span id="loginerr" class="err small"></span></div>
+</section>
+
+<!-- ═══ app ═══ -->
+<main id="app" class="hidden">
+
+  <div class="stats">
+    <div class="stat"><div class="n" id="st-plan">—</div><div class="l">plan</div></div>
+    <div class="stat"><div class="n" id="st-orbs">…</div><div class="l">orbs balance</div></div>
+    <div class="stat"><div class="n" id="st-ready">…</div><div class="l">ready to claim</div></div>
+  </div>
+
+  <section class="card">
+    <div class="row">
+      <h2 style="margin:0" id="planname">—</h2>
+      <span id="planpill" class="pill">—</span>
+      <span class="sp" style="flex:1"></span>
+      <button class="sec" id="refresh">↻ Refresh</button>
+    </div>
+    <p id="quota" class="dim small" style="margin:8px 0 0">—</p>
+    <div class="row" style="margin-top:12px">
+      <button id="showpay">💳 Upgrade</button>
+      <button class="sec" id="showredeem">🎟️ Redeem code</button>
+    </div>
+  </section>
+
+  <section id="accounts">
+    <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  </section>
+
+  <section class="card">
+    <h2>Add an account</h2>
+    <p class="dim small">Paste a Discord <b>user token</b>. Encrypted on the server,
+       never shown again. The farmer starts on the next cycle.</p>
+    <label>Label</label><input id="nlabel" placeholder="main" maxlength="40">
+    <label>Discord token</label><input id="ntoken" placeholder="paste the whole token…" autocomplete="off">
+    <div class="row"><button id="addacc">Add account</button></div>
+    <p id="adderr" class="err small"></p>
+  </section>
+
+  <section id="paybox" class="card hidden">
+    <h2>Upgrade</h2>
+    <label>Plan</label>
+    <select id="payplan">
+      <option value="plus">Plus — 3 accounts, up to 9 quests/day — $5</option>
+      <option value="max">Max — 10 accounts, up to 30 quests/day — $15</option>
+    </select>
+    <label>Pay with</label>
+    <select id="paymethod"></select>
+    <div class="row"><button id="paygo">Get my code</button></div>
+    <div id="payresult" style="margin-top:12px"></div>
+  </section>
+
+  <section id="redeembox" class="card hidden">
+    <h2>Redeem a code</h2>
+    <label>Code</label>
+    <input id="rcode" placeholder="DQ-XXXX-XXXX" autocomplete="off">
+    <div class="row"><button id="redeemgo">Redeem</button></div>
+    <p id="redeemmsg" class="small"></p>
+  </section>
+
+  <section id="badgebox" class="card hidden">
+    <h2 id="badgetitle">Badges</h2>
+    <div id="badgebody"></div>
+  </section>
+
+</main>
+
+<p class="foot">dquest — quests run on our side, rewards land on your account.<br>
+USDT on BEP20 only. Never send your password or 2FA.</p>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let KEY = localStorage.getItem("dq_key") || "";
+let ME = null, pollTimer = null;
+
+async function api(path, opts={}) {
+  const r = await fetch(path, {
+    method: opts.method || "GET",
+    headers: {"Content-Type":"application/json", ...(KEY ? {"X-API-Key": KEY} : {})},
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  let data = {};
+  try { data = await r.json(); } catch(e) {}
+  if (!r.ok) throw new Error(data.detail || ("HTTP " + r.status));
+  return data;
+}
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function toast(msg, kind=""){
+  const t = document.createElement("div");
+  t.className = "toast " + kind; t.innerHTML = msg;
+  $("toasts").appendChild(t);
+  setTimeout(() => t.remove(), 5200);
+}
+
+/* ── login ─────────────────────────────────────────────────────────────── */
+async function boot() {
+  if (!KEY) { showLogin(); return; }
+  try { ME = await api("/api/me"); }
+  catch(e) { localStorage.removeItem("dq_key"); KEY=""; showLogin(); return; }
+  showApp();
+}
+function showLogin(){ $("login").classList.remove("hidden"); $("app").classList.add("hidden"); }
+function showApp(){
+  $("login").classList.add("hidden"); $("app").classList.remove("hidden");
+  $("who").textContent = ME.name; $("who").classList.remove("hidden");
+  $("logout").classList.remove("hidden");
+  renderMe(); loadAccounts(); loadMethods();
+  clearInterval(pollTimer);
+  pollTimer = setInterval(() => { if (!document.hidden) loadAccounts(true); }, 45000);
+}
+$("signin").onclick = async () => {
+  $("loginerr").textContent = "";
+  try {
+    const r = await api("/api/web-login", {method:"POST", body:{code:$("code").value.trim()}});
+    KEY = r.api_key; localStorage.setItem("dq_key", KEY);
+    ME = await api("/api/me"); showApp();
+    toast("✅ Signed in — welcome to the console.", "ok");
+  } catch(e){ $("loginerr").textContent = e.message; }
+};
+$("code").addEventListener("keydown", e => { if (e.key === "Enter") $("signin").click(); });
+$("logout").onclick = () => { localStorage.removeItem("dq_key"); KEY=""; location.reload(); };
+
+/* ── header / stats ────────────────────────────────────────────────────── */
+function renderMe(){
+  const p = ME.plan || "free";
+  $("st-plan").textContent = p;
+  $("planname").textContent = p[0].toUpperCase() + p.slice(1);
+  const unlim = ME.accounts.some(a => a.access && a.access.unlimited);
+  const pill = $("planpill");
+  pill.textContent = unlim ? "♾️ unlimited" : (p === "free" ? "free forever" : "active");
+  pill.className = "pill " + (unlim || p !== "free" ? "ok" : "");
+  $("quota").textContent = ME.limits + " account(s) allowed · " +
+    ME.accounts.filter(a => a.access && a.access.active).length + " running now";
+}
+$("refresh").onclick = async () => {
+  ME = await api("/api/me"); renderMe(); loadAccounts();
+  toast("↻ Refreshed.");
+};
+
+/* ── accounts ──────────────────────────────────────────────────────────── */
+function questRows(quests){
+  if (!quests || !quests.length)
+    return '<p class="dim small">No quest data yet — first cycle pending.</p>';
+  return quests.slice(0, 8).map(q => {
+    const need = Math.max(1, q.need || 1), done = q.done || 0;
+    const pct = Math.min(100, Math.round(done * 100 / need));
+    const st = q.state === "live" ? "🟢" : q.state === "claimable" ? "🟡" :
+               q.state === "claimed" ? "✅" : "⚪";
+    return `<div class="q"><span>${st} ${esc(q.name)}<br>
+              <span class="tiny dim">${esc(q.task || "")}${q.expires_in ? " · expires in " + Math.round(q.expires_in/3600) + "h" : ""}</span></span>
+              <span class="dim small">${pct}% · ${q.orbs||0} orbs</span></div>
+            <div class="bar"><i style="width:${pct}%"></i></div>`;
+  }).join("");
+}
+
+async function loadAccounts(quiet){
+  let data;
+  try { data = await api("/api/accounts"); }
+  catch(e){ if (!quiet) toast("✗ " + esc(e.message), "bad"); return; }
+  const box = $("accounts"); box.innerHTML = "";
+  let orbsTotal = 0, ready = 0;
+  for (const a of data.accounts) {
+    orbsTotal += (a.quests || []).reduce((t, q) => t + (q.orbs || 0), 0);
+    ready += (a.quests || []).filter(q => q.state === "claimable").length;
+  }
+  $("st-orbs").textContent = orbsTotal.toLocaleString();
+  $("st-ready").textContent = ready;
+  if (!data.accounts.length) {
+    box.innerHTML = '<section class="card"><p class="dim">No accounts yet — add one below and the farmer starts on the next cycle.</p></section>';
+    return;
+  }
+  for (const a of data.accounts) {
+    const acc = a.access || {};
+    const stateTxt = a.status === "dead" ? '<span class="pill bad">token rejected</span>' :
+      !a.enabled ? '<span class="pill warn">paused</span>' :
+      acc.active ? '<span class="pill ok">running</span>' : '<span class="pill warn">access expired</span>';
+    const claimable = (a.quests || []).filter(q => q.state === "claimable");
+    const el = document.createElement("section");
+    el.className = "card";
+    el.innerHTML = `
+      <div class="row"><h2 style="margin:0">${esc(a.label)}</h2>${stateTxt}
+        <span class="sp" style="flex:1"></span>
+        <span class="pill" data-orbs>… orbs</span></div>
+      ${claimable.length ? `<p class="small" style="color:var(--warn);margin:8px 0 0">🟡 ${claimable.length} ready to claim (${claimable.reduce((t,q)=>t+(q.orbs||0),0)} orbs) — tap in the Discord app</p>` : ""}
+      <div style="margin-top:8px">${questRows(a.quests)}</div>
+      <div class="row" style="margin-top:10px">
+        <button class="sec" data-act="badges">🏅 Badges</button>
+        <button class="sec" data-act="variety">🎮 Games played</button>
+        ${a.enabled
+          ? '<button class="sec" data-act="pause">Pause</button>'
+          : '<button data-act="resume">Resume</button>'}
+        <button class="danger" data-act="delete">Remove</button>
+      </div>
+      <p class="dim small" data-events style="margin:10px 0 0">…</p>`;
+    box.appendChild(el);
+    const q = s => el.querySelector(s);
+    q('[data-act="pause"]').onclick = () => act(a.id, "pause");
+    const rs = q('[data-act="resume"]'); if (rs) rs.onclick = () => act(a.id, "resume");
+    q('[data-act="delete"]').onclick = async () => {
+      if (!confirm("Remove " + a.label + "? The token is deleted with it.")) return;
+      await api("/api/accounts/" + a.id, {method:"DELETE"});
+      toast("Removed " + esc(a.label) + ".", "ok"); loadAccounts();
+    };
+    q('[data-act="badges"]').onclick = () => loadBadges(a);
+    q('[data-act="variety"]').onclick = () => claimVariety(a, el);
+    api("/api/accounts/" + a.id + "/orbs").then(r => {
+      const b = (r.balance || {}).balance, t = (r.total_redeemed || {}).total_redeemed;
+      q("[data-orbs]").textContent = (b ?? "—") + " orbs" + (t ? " · " + t + " redeemed" : "");
+    }).catch(() => { q("[data-orbs]").textContent = "orbs ?"; });
+    api("/api/accounts/" + a.id + "/events").then(r => {
+      const last = (r.events || []).slice(-2).map(e => esc(e.message)).join(" · ");
+      q("[data-events]").textContent = last || "no events yet";
+    }).catch(() => {});
+  }
+}
+async function act(id, what){
+  try { await api("/api/accounts/" + id + "/" + what, {method:"POST", body:{}});
+        toast(what === "pause" ? "⏸️ Paused." : "▶️ Resumed.", "ok"); }
+  catch(e){ toast("✗ " + esc(e.message), "bad"); }
+  loadAccounts();
+}
+$("addacc").onclick = async () => {
+  $("adderr").textContent = "";
+  if (!$("nlabel").value.trim() || !$("ntoken").value.trim()) {
+    $("adderr").textContent = "Label and token are both required."; return;
+  }
+  try {
+    await api("/api/accounts", {method:"POST", body:{label:$("nlabel").value, token:$("ntoken").value}});
+    $("ntoken").value = "";
+    toast("✅ Account added — farmer starts next cycle.", "ok");
+    loadAccounts();
+  } catch(e){ $("adderr").textContent = e.message; }
+};
+
+/* ── badges + variety ──────────────────────────────────────────────────── */
+async function loadBadges(acc){
+  const box = $("badgebox"); box.classList.remove("hidden");
+  $("badgetitle").textContent = "🏅 Badges — " + acc.label;
+  $("badgebody").innerHTML = '<div class="skel"></div><div class="skel"></div>';
+  box.scrollIntoView({behavior:"smooth"});
+  let s;
+  try { s = await api("/api/accounts/" + acc.id + "/badges"); }
+  catch(e){ $("badgebody").innerHTML = '<p class="err">' + esc(e.message) + '</p>'; return; }
+  const chips = s.owned.map(b =>
+    `<span class="badgechip${s.hidden.includes(b.id) ? " locked" : ""}" title="${esc(b.label || b.description || "")}">${esc(b.name)}${b.label ? " · " + esc(b.label) : ""}</span>`).join("");
+  const earnable = s.owned.filter(b => b.earnable);
+  $("badgebody").innerHTML = `
+    <p class="small">@${esc(s.username)} · <b>House:</b> ${esc(s.house || "none")} ·
+       <b>${s.owned.length} badges</b> · ${earnable.length} still earnable</p>
+    <div>${chips}</div>
+    <p class="dim small">Greyed out = hidden on your profile. Buttons fire the real
+       Discord call and print the real answer — joining a house currently returns 405.</p>
+    <div class="row" style="margin-top:8px">
+      <button class="sec" data-h="1">🟣 Bravery</button>
+      <button class="sec" data-h="2">🟠 Brilliance</button>
+      <button class="sec" data-h="3">🟢 Balance</button>
+      <button class="danger" data-b="leave">Remove badge</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="sec" data-b="hide-earn">🙈 Hide locked badges</button>
+      <button class="sec" data-b="show-all">👁 Show all</button>
+    </div>
+    <p id="badgemsg" class="small" style="margin-top:8px"></p>`;
+  const msg = t => { $("badgemsg").innerHTML = t; };
+  box.querySelectorAll("[data-h]").forEach(btn => btn.onclick = async () => {
+    btn.disabled = true;
+    const r = await api("/api/accounts/" + acc.id + "/badges/house/" + btn.dataset.h, {method:"POST", body:{}});
+    btn.disabled = false;
+    msg(r.ok ? '<span class="oktxt">✅ House assigned.</span>'
+      : '<span class="err">✗ Discord answered ' + r.status + " " + esc(r.message) +
+        " — joining a house is disabled server-side right now, on every tool.</span>");
+  });
+  box.querySelector("[data-b=leave]").onclick = async () => {
+    const r = await api("/api/accounts/" + acc.id + "/badges/leave", {method:"POST", body:{}});
+    msg(r.ok ? '<span class="oktxt">✅ Badge removed.</span>'
+             : '<span class="err">✗ Discord answered ' + r.status + ".</span>");
+    if (r.ok) loadBadges(acc);
+  };
+  const patch = async (hidden) => {
+    await api("/api/accounts/" + acc.id + "/badges/settings",
+              {method:"POST", body:{display_order: s.display_order, hidden}});
+    toast("✅ Badge shelf updated.", "ok"); loadBadges(acc);
+  };
+  box.querySelector("[data-b=hide-earn]").onclick = () =>
+    patch([...new Set([...(s.hidden || []), ...s.owned.filter(b => !b.earnable).map(b => b.id)])]);
+  box.querySelector("[data-b=show-all]").onclick = () => patch([]);
+}
+
+async function claimVariety(acc, el){
+  const btn = el.querySelector('[data-act="variety"]');
+  btn.disabled = true; btn.textContent = "🎮 Claiming…";
+  try {
+    const r = await api("/api/accounts/" + acc.id + "/science/claim",
+                        {method:"POST", body:{games:10, minutes:1}});
+    const b = r.before || {}, a2 = r.after || {};
+    toast("🎮 " + r.sent.length + " sessions sent (" +
+          r.sent.filter(x => x.status === 204).length + " accepted). " +
+          "Variety: " + esc(b["21"] || "?") +
+          (a2["21"] && a2["21"] !== b["21"] ? " → " + esc(a2["21"]) : " — Discord counts on its 24–48 h cycle."),
+          "ok");
+  } catch(e){ toast("✗ " + esc(e.message), "bad"); }
+  btn.disabled = false; btn.textContent = "🎮 Games played";
+}
+
+/* ── pay + redeem ──────────────────────────────────────────────────────── */
+async function loadMethods(){
+  try {
+    const r = await api("/api/pay/methods");
+    $("paymethod").innerHTML = (r.methods || []).map(m =>
+      `<option value="${esc(m.id)}">${esc(m.label || m.id)}</option>`).join("") ||
+      '<option value="manual">Manual (ticket)</option>';
+  } catch(e) {}
+}
+$("showpay").onclick = () => { $("paybox").classList.toggle("hidden"); $("redeembox").classList.add("hidden"); };
+$("showredeem").onclick = () => { $("redeembox").classList.toggle("hidden"); $("paybox").classList.add("hidden"); };
+
+$("paygo").onclick = async () => {
+  const out = $("payresult"); out.innerHTML = '<p class="dim">Creating order…</p>';
+  try {
+    const r = await api("/api/orders?days=30&method=" + encodeURIComponent($("paymethod").value), {method:"POST", body:{}});
+    out.innerHTML = `
+      <p>Order <span class="mono">${esc(r.code)}</span> — <b>$${esc(r.price_usd)}</b> for ${esc($("payplan").value)}.</p>
+      <p class="small">${esc(r.how || "")}</p>
+      <p class="small dim">${esc(r.instructions || "Send USDT on BEP20, then open a ticket with the proof.")}</p>`;
+    toast("🧾 Order created — send the payment, then confirm in a ticket.", "ok");
+  } catch(e){ out.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; }
+};
+$("redeemgo").onclick = async () => {
+  const msg = $("redeemmsg"); msg.textContent = "";
+  try {
+    const r = await api("/api/redeem", {method:"POST", body:{code:$("rcode").value}});
+    msg.innerHTML = '<span class="oktxt">✅ ' + esc(r.plan) + " active for " + Math.round(r.days) + " days.</span>";
+    toast("🎟️ " + esc(r.plan) + " unlocked.", "ok");
+    ME = await api("/api/me"); renderMe();
+  } catch(e){ msg.innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+};
+
+boot();
+</script>
+</body>
+</html>
